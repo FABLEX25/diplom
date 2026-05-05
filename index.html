@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Культура компьютеров - готовые игровые ПК, подбор комплектующих, сборка, диагностика и апгрейд компьютеров под задачи клиента.">
+  <title>Культура компьютеров - игровые ПК под ваши задачи</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-glow site-glow--top"></div>
+  <div class="site-glow site-glow--bottom"></div>
+
+  <header class="header" data-header>
+    <a class="logo" href="#hero" aria-label="Культура компьютеров">
+      <img class="logo__image" src="Group 37611.png" alt="Культура компьютеров">
+      <span class="logo__text">Культура компьютеров</span>
+    </a>
+
+    <nav class="nav" data-nav aria-label="Основное меню">
+      <a href="#builds">Сборки</a>
+      <a href="#benefits">Преимущества</a>
+      <a href="#about">О нас</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="btn btn--small header__cta" href="#contacts">Связаться</a>
+
+    <button class="menu-toggle" type="button" data-menu-toggle aria-label="Открыть меню" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section" id="hero">
+      <div class="hero__particles" data-particles aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <p class="eyebrow">Игровые ПК, сборка и апгрейд</p>
+          <h1>Подберём компьютер под ваши задачи</h1>
+          <p class="hero__lead">
+            Профессиональная сборка игровых ПК с индивидуальным подходом, новыми комплектующими и гарантией.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#builds">Посмотреть сборки</a>
+            <a class="btn btn--ghost" href="#contacts">Получить консультацию</a>
+          </div>
+          <div class="hero__stats" aria-label="Преимущества компании">
+            <div>
+              <strong>24ч</strong>
+              <span>на подбор конфигурации</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>новые комплектующие</span>
+            </div>
+            <div>
+              <strong>5+</strong>
+              <span>этапов проверки</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal reveal--delay">
+          <div class="build-showcase">
+            <img
+              src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1100&q=85"
+              alt="Игровой компьютер с RGB-подсветкой"
+            >
+            <div class="build-showcase__glass build-showcase__glass--top">
+              <span>RTX Ready</span>
+              <strong>144+ FPS</strong>
+            </div>
+            <div class="build-showcase__glass build-showcase__glass--bottom">
+              <span>Тихая сборка</span>
+              <strong>Clean cable</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Почему выбирают нас</p>
+          <h2>Сборки, за которые спокойно</h2>
+          <p>Подбираем конфигурацию без лишней переплаты, собираем аккуратно и проверяем ПК перед передачей клиенту.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card reveal">
+            <span class="benefit-card__icon">01</span>
+            <h3>Только новые комплектующие</h3>
+            <p>Используем актуальные процессоры, видеокарты, память, накопители и блоки питания от проверенных поставщиков.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-card__icon">02</span>
+            <h3>Гарантия на сборки</h3>
+            <p>Фиксируем состав ПК и условия гарантии, чтобы у клиента оставалась понятная и прозрачная защита.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-card__icon">03</span>
+            <h3>Подбор под бюджет</h3>
+            <p>Собираем конфигурацию под игры, работу, стриминг или учёбу, сохраняя баланс цены и производительности.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-card__icon">04</span>
+            <h3>Проверка перед продажей</h3>
+            <p>Тестируем температуру, стабильность, шум, питание и производительность перед выдачей готового компьютера.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-card__icon">05</span>
+            <h3>Поддержка после покупки</h3>
+            <p>Помогаем с настройкой, апгрейдом, диагностикой и вопросами по дальнейшей эксплуатации компьютера.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section builds" id="builds">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow">Готовые сборки</p>
+            <h2>Три уровня мощности</h2>
+          </div>
+          <p>Можно взять готовую конфигурацию или адаптировать её под конкретные игры, задачи и бюджет.</p>
+        </div>
+
+        <div class="builds-grid">
+          <article class="pc-card reveal">
+            <div class="pc-card__image">
+              <img
+                src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85"
+                alt="Компактный игровой ПК Gaming Start"
+              >
+              <span>Start</span>
+            </div>
+            <div class="pc-card__body">
+              <h3>Gaming Start</h3>
+              <ul>
+                <li>Intel Core i5 / Ryzen 5</li>
+                <li>GeForce RTX 4060</li>
+                <li>16 ГБ DDR4 / DDR5</li>
+                <li>SSD NVMe 1 ТБ</li>
+              </ul>
+              <div class="pc-card__footer">
+                <span>от 95 000 ₽</span>
+                <a href="#contacts">Подробнее</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card pc-card--featured reveal">
+            <div class="pc-card__badge">Хит</div>
+            <div class="pc-card__image">
+              <img
+                src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=900&q=85"
+                alt="Производительный игровой ПК Gaming Pro"
+              >
+              <span>Pro</span>
+            </div>
+            <div class="pc-card__body">
+              <h3>Gaming Pro</h3>
+              <ul>
+                <li>Intel Core i7 / Ryzen 7</li>
+                <li>GeForce RTX 4070 Super</li>
+                <li>32 ГБ DDR5</li>
+                <li>SSD NVMe 2 ТБ</li>
+              </ul>
+              <div class="pc-card__footer">
+                <span>от 165 000 ₽</span>
+                <a href="#contacts">Подробнее</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pc-card reveal">
+            <div class="pc-card__image">
+              <img
+                src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=85"
+                alt="Флагманский игровой ПК Gaming Ultimate"
+              >
+              <span>Ultimate</span>
+            </div>
+            <div class="pc-card__body">
+              <h3>Gaming Ultimate</h3>
+              <ul>
+                <li>Intel Core i9 / Ryzen 9</li>
+                <li>GeForce RTX 4080 Super</li>
+                <li>64 ГБ DDR5</li>
+                <li>SSD NVMe 4 ТБ</li>
+              </ul>
+              <div class="pc-card__footer">
+                <span>по запросу</span>
+                <a href="#contacts">Подробнее</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <div class="about__visual reveal">
+          <img src="f4d6659e-5904-48c9-98c1-7a91b065aa42.png" alt="Игровой ПК Культура компьютеров">
+        </div>
+        <div class="about__content reveal reveal--delay">
+          <p class="eyebrow">Наша миссия</p>
+          <h2 class="about__title">Делаем компьютеры,<br>которые <span>приятно</span> включать</h2>
+          <p>
+            Создаём игровые ПК, которые работают стабильно, выглядят современно и полностью соответствуют задачам клиента.
+          </p>
+
+          <div class="mission-list">
+            <div>
+              <span></span>
+              <strong>Качественная сборка</strong>
+              <p>Чистая компоновка, airflow и аккуратные кабели.</p>
+            </div>
+            <div>
+              <span></span>
+              <strong>Новые видеокарты</strong>
+              <p>Подбираем GPU под игры, монитор и запас мощности.</p>
+            </div>
+            <div>
+              <span></span>
+              <strong>Быстрая поддержка</strong>
+              <p>Помогаем после покупки с настройкой и апгрейдом.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Как мы работаем</p>
+          <h2>Понятный путь от заявки до готового ПК</h2>
+          <p>Каждый этап прозрачен: вы понимаете, какие комплектующие выбраны, почему они подходят и что уже готово.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <span>01</span>
+            <div>
+              <h3>Заявка</h3>
+              <p>Вы рассказываете, для каких игр и задач нужен компьютер, называете бюджет и пожелания по внешнему виду.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span>02</span>
+            <div>
+              <h3>Подбор комплектующих</h3>
+              <p>Составляем конфигурацию, объясняем выбор деталей и согласуем итоговую стоимость.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span>03</span>
+            <div>
+              <h3>Сборка ПК</h3>
+              <p>Собираем систему, настраиваем охлаждение, питание, кабели и базовые параметры BIOS.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span>04</span>
+            <div>
+              <h3>Проверка и тестирование</h3>
+              <p>Проводим стресс-тесты, проверяем температуры, шум, стабильность и работу компонентов.</p>
+            </div>
+          </article>
+          <article class="timeline-item reveal">
+            <span>05</span>
+            <div>
+              <h3>Передача клиенту</h3>
+              <p>Передаём готовый ПК, документы, рекомендации по уходу и остаёмся на связи после покупки.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pc-picker-section" id="contacts">
+      <div class="container">
+        <div class="pc-picker reveal">
+          <div class="pc-picker__content">
+            <p class="eyebrow">Подбор ПК</p>
+            <h2>Не знаете, какой ПК выбрать?</h2>
+            <p>
+              Расскажите, для чего вам нужен компьютер — игры, работа, стриминг или монтаж. Мы подберём оптимальную сборку под ваши задачи и бюджет.
+            </p>
+          </div>
+
+          <form class="picker-form" action="#" method="post" data-picker-form>
+            <label>
+              <span>Имя</span>
+              <input type="text" name="name" placeholder="Алексей" autocomplete="name">
+            </label>
+            <label>
+              <span>Телефон или Telegram</span>
+              <input type="text" name="contact" placeholder="+7 или @username" autocomplete="tel">
+            </label>
+            <label>
+              <span>Бюджет</span>
+              <input type="text" name="budget" placeholder="Например, 150 000 ₽">
+            </label>
+            <button class="btn" type="submit">Подобрать ПК</button>
+            <p>Ответим, поможем с выбором и не будем навязывать лишнее.</p>
+          </form>
+          </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a class="logo" href="#hero" aria-label="Культура компьютеров">
+          <img class="logo__image" src="Group 37611.png" alt="Культура компьютеров">
+          <span class="logo__text">Культура компьютеров</span>
+        </a>
+        <p>Готовые игровые ПК, подбор комплектующих, сборка, диагностика и апгрейд.</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#builds">Сборки</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#process">Как мы работаем</a>
+      </div>
+
+      <div class="footer__contacts">
+        <a href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+        <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a href="mailto:hello@pc-culture.ru">hello@pc-culture.ru</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span data-year></span> Культура компьютеров. Все права защищены.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
