@@ -25,6 +25,7 @@
       <a href="#benefits">Преимущества</a>
       <a href="#about">О нас</a>
       <a href="#process">Как мы работаем</a>
+      <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
     </nav>
 
@@ -70,7 +71,7 @@
         <div class="hero__visual reveal reveal--delay">
           <div class="build-showcase">
             <img
-              src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1100&q=85"
+              src="a3debbe4-4113-453b-8afa-2dcfe076fc73.png"
               alt="Игровой компьютер с RGB-подсветкой"
             >
             <div class="build-showcase__glass build-showcase__glass--top">
@@ -138,7 +139,7 @@
           <article class="pc-card reveal">
             <div class="pc-card__image">
               <img
-                src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=900&q=85"
+                src="kartrocka1.png"
                 alt="Компактный игровой ПК Gaming Start"
               >
               <span>Start</span>
@@ -162,7 +163,7 @@
             <div class="pc-card__badge">Хит</div>
             <div class="pc-card__image">
               <img
-                src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=900&q=85"
+                src="kartrocka2.png"
                 alt="Производительный игровой ПК Gaming Pro"
               >
               <span>Pro</span>
@@ -185,7 +186,7 @@
           <article class="pc-card reveal">
             <div class="pc-card__image">
               <img
-                src="https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=900&q=85"
+                src="kartrocka3.png"
                 alt="Флагманский игровой ПК Gaming Ultimate"
               >
               <span>Ultimate</span>
@@ -289,6 +290,56 @@
       </div>
     </section>
 
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow">Отзывы клиентов</p>
+            <h2>Что говорят после сборки</h2>
+          </div>
+          <p>Собираем ПК так, чтобы клиенту было спокойно за производительность, температуру и дальнейший апгрейд.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card review-card--wide reveal">
+            <div class="review-card__meta">
+              <span>5.0</span>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+            <p>Подобрали сборку под 2K-гейминг без лишней переплаты. Всё объяснили по комплектующим, аккуратно собрали и показали тесты перед выдачей.</p>
+            <div class="review-card__author">
+              <strong>Артём</strong>
+              <span>Gaming Pro, RTX 4070 Super</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__meta">
+              <span>4.9</span>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+            <p>Нужен был тихий ПК для монтажа и игр. Получилось мощно, чисто внутри и без шума под обычной нагрузкой.</p>
+            <div class="review-card__author">
+              <strong>Марина</strong>
+              <span>ПК для монтажа и игр</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal">
+            <div class="review-card__meta">
+              <span>5.0</span>
+              <div class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+            <p>Обновили видеокарту, питание и охлаждение. Старый корпус ожил, FPS вырос, температуры стали заметно ниже.</p>
+            <div class="review-card__author">
+              <strong>Илья</strong>
+              <span>Апгрейд игрового ПК</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section pc-picker-section" id="contacts">
       <div class="container">
         <div class="pc-picker reveal">
@@ -300,21 +351,28 @@
             </p>
           </div>
 
-          <form class="picker-form" action="#" method="post" data-picker-form>
+          <form class="picker-form" action="#" method="post" data-picker-form novalidate>
             <label>
               <span>Имя</span>
-              <input type="text" name="name" placeholder="Алексей" autocomplete="name">
+              <input type="text" name="name" placeholder="Алексей" autocomplete="name" required minlength="2" aria-describedby="name-error">
+              <small class="form-error" id="name-error" data-error-for="name"></small>
             </label>
             <label>
               <span>Телефон или Telegram</span>
-              <input type="text" name="contact" placeholder="+7 или @username" autocomplete="tel">
+              <input type="text" name="contact" placeholder="+7 или @username" autocomplete="tel" required aria-describedby="contact-error">
+              <small class="form-error" id="contact-error" data-error-for="contact"></small>
             </label>
             <label>
               <span>Бюджет</span>
-              <input type="text" name="budget" placeholder="Например, 150 000 ₽">
+              <input type="text" name="budget" placeholder="Например, 150 000 ₽" required aria-describedby="budget-error">
+              <small class="form-error" id="budget-error" data-error-for="budget"></small>
             </label>
+            <input class="form-check" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             <button class="btn" type="submit">Подобрать ПК</button>
-            <p>Ответим, поможем с выбором и не будем навязывать лишнее.</p>
+            <p class="form-policy">
+              Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>.
+            </p>
+            <p class="form-status" data-form-status></p>
           </form>
           </div>
       </div>
@@ -338,8 +396,8 @@
       </div>
 
       <div class="footer__contacts">
-        <a href="https://vk.com/" target="_blank" rel="noopener">VK</a>
-        <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://vk.com/club237318531" target="_blank" rel="noopener">VK</a>
+        <a href="https://t.me/computerfablex" target="_blank" rel="noopener">Telegram</a>
         <a href="mailto:hello@pc-culture.ru">hello@pc-culture.ru</a>
       </div>
     </div>

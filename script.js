@@ -5,6 +5,12 @@ const year = document.querySelector("[data-year]");
 const particleLayer = document.querySelector("[data-particles]");
 const revealItems = document.querySelectorAll(".reveal");
 const pickerForm = document.querySelector("[data-picker-form]");
+const motionTargets = document.querySelectorAll(".benefit-card, .pc-card, .review-card, .build-showcase");
+const heroVisual = document.querySelector(".hero__visual");
+const canUsePointerMotion = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const telegramBotToken = "8634003474:AAFe6-n4UKxi3bG1YugI1ofUPqg11TSKNL0";
+const telegramChatId = "823695160";
 
 if (year) {
   year.textContent = new Date().getFullYear();
@@ -76,22 +82,158 @@ const revealObserver = new IntersectionObserver(
 
 revealItems.forEach((item) => revealObserver.observe(item));
 
+const contactPattern = /^(@[a-zA-Z0-9_]{5,32}|\+?[0-9\s\-()]{10,20})$/;
+const defaultFormStatus = "";
+
+const setFieldError = (form, name, message = "") => {
+  const field = form.elements[name];
+  const error = form.querySelector(`[data-error-for="${name}"]`);
+
+  if (!field || !error) return;
+
+  field.classList.toggle("is-invalid", Boolean(message));
+  field.setAttribute("aria-invalid", String(Boolean(message)));
+  error.textContent = message;
+};
+
+const setFormStatus = (status, message, type = "") => {
+  if (!status) return;
+
+  status.textContent = message;
+  status.classList.toggle("is-success", type === "success");
+  status.classList.toggle("is-error", type === "error");
+};
+
+const validatePickerForm = (form) => {
+  const formData = new FormData(form);
+  const name = String(formData.get("name") || "").trim();
+  const contact = String(formData.get("contact") || "").trim();
+  const budget = String(formData.get("budget") || "").trim();
+  const errors = {};
+
+  if (name.length < 2) {
+    errors.name = "Введите имя минимум из 2 символов.";
+  }
+
+  if (!contact) {
+    errors.contact = "Укажите телефон или Telegram.";
+  } else if (!contactPattern.test(contact)) {
+    errors.contact = "Введите телефон или Telegram в формате @username.";
+  }
+
+  if (!budget) {
+    errors.budget = "Укажите примерный бюджет.";
+  }
+
+  ["name", "contact", "budget"].forEach((fieldName) => {
+    setFieldError(form, fieldName, errors[fieldName]);
+  });
+
+  return Object.keys(errors).length === 0;
+};
+
 if (pickerForm) {
-  pickerForm.addEventListener("submit", (event) => {
+  const button = pickerForm.querySelector("button");
+  const status = pickerForm.querySelector("[data-form-status]");
+  const initialButtonText = button ? button.textContent : "";
+
+  pickerForm.addEventListener("input", (event) => {
+    const field = event.target;
+    if (!(field instanceof HTMLInputElement) || !field.name) return;
+
+    setFieldError(pickerForm, field.name);
+    setFormStatus(status, defaultFormStatus);
+  });
+
+  pickerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const button = pickerForm.querySelector("button");
-    if (!button) return;
+    if (!button || !validatePickerForm(pickerForm)) {
+      setFormStatus(status, "Проверьте поля формы.", "error");
+      return;
+    }
 
-    const initialText = button.textContent;
-    button.textContent = "Заявка готова";
+    button.textContent = "Отправляем...";
     button.disabled = true;
+    setFormStatus(status, "Отправляем заявку...");
 
-    window.setTimeout(() => {
-      button.textContent = initialText;
-      button.disabled = false;
+    try {
+      const formData = new FormData(pickerForm);
+      const name = String(formData.get("name") || "").trim();
+      const contact = String(formData.get("contact") || "").trim();
+      const budget = String(formData.get("budget") || "").trim();
+      const telegramData = new FormData();
+
+      telegramData.append("chat_id", telegramChatId);
+      telegramData.append(
+        "text",
+        [
+          "Новая заявка с сайта",
+          "",
+          `Имя: ${name}`,
+          `Контакт: ${contact}`,
+          `Бюджет: ${budget}`,
+          `Дата: ${new Date().toLocaleString("ru-RU")}`,
+        ].join("\n")
+      );
+      telegramData.append("disable_web_page_preview", "true");
+
+      await fetch(`https://api.telegram.org/bot${telegramBotToken}/sendMessage`, {
+        method: "POST",
+        body: telegramData,
+        mode: "no-cors",
+      });
+
       pickerForm.reset();
-    }, 2200);
+      setFormStatus(status, "Заявка отправлена. Скоро свяжемся с вами.", "success");
+    } catch (error) {
+      setFormStatus(status, error.message || "Не удалось отправить заявку. Попробуйте позже.", "error");
+    } finally {
+      button.textContent = initialButtonText;
+      button.disabled = false;
+    }
+  });
+}
+
+if (canUsePointerMotion && !prefersReducedMotion) {
+  let cursorFrame = 0;
+
+  document.addEventListener(
+    "pointermove",
+    (event) => {
+      if (cursorFrame) return;
+
+      cursorFrame = window.requestAnimationFrame(() => {
+        const parallaxY = (event.clientY / window.innerHeight - 0.5).toFixed(3);
+        heroVisual?.style.setProperty("--parallax-y", parallaxY);
+        cursorFrame = 0;
+      });
+    },
+    { passive: true }
+  );
+
+  motionTargets.forEach((target) => {
+    target.addEventListener("pointermove", (event) => {
+      const rect = target.getBoundingClientRect();
+      const localX = event.clientX - rect.left;
+      const localY = event.clientY - rect.top;
+      const x = localX / rect.width;
+      const y = localY / rect.height;
+      const tiltX = (0.5 - y) * 7;
+      const tiltY = (x - 0.5) * 9;
+
+      target.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+      target.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+      target.style.setProperty("--light-x", `${(x * 100).toFixed(1)}%`);
+      target.style.setProperty("--light-y", `${(y * 100).toFixed(1)}%`);
+    });
+
+    target.addEventListener("pointerleave", () => {
+      target.style.setProperty("--tilt-x", "0deg");
+      target.style.setProperty("--tilt-y", "0deg");
+      target.style.setProperty("--light-x", "50%");
+      target.style.setProperty("--light-y", "45%");
+    });
   });
 }
 
