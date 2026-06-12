@@ -1989,7 +1989,7 @@ body::after,
 }
 
 .section:first-of-type {
-  padding-top: 118px;
+  padding-top: 142px;
 }
 
 .hero {
@@ -2341,7 +2341,7 @@ h2 {
 
 @media (max-width: 620px) {
   .section:first-of-type {
-    padding-top: 102px;
+    padding-top: 116px;
   }
 
   .build-showcase,
